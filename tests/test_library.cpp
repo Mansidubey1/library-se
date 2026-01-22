@@ -19,51 +19,11 @@ void testAddBookDuplicate() {
     }
 }
 
-void testBorrowAvailableBook() {
-    Library lib;
-    lib.addBook("B1", "C++", "Bjarne");
-    lib.borrowBook("B1");
-    std::cout << "✓ testBorrowAvailableBook passed\n";
-}
-
-void testBorrowUnavailableBook() {
-    Library lib;
-    lib.addBook("B1", "C++", "Bjarne");
-    lib.borrowBook("B1");
-    try {
-        lib.borrowBook("B1");
-        assert(false);
-    } catch (...) {
-        std::cout << "✓ testBorrowUnavailableBook passed\n";
-    }
-}
-
-void testReturnBook() {
-    Library lib;
-    lib.addBook("B1", "C++", "Bjarne");
-    lib.borrowBook("B1");
-    lib.returnBook("B1");
-    std::cout << "✓ testReturnBook passed\n";
-}
-
-void testReport() {
-    Library lib;
-    lib.addBook("B1", "C++", "Bjarne");
-    std::string report = lib.generateReport();
-
-    assert(report.find("ID | Title | Author | Status") != std::string::npos);
-    assert(report.find("B1") != std::string::npos);
-
-    std::cout << "✓ testReport passed\n";
-}
 
 int main() {
     testAddBookSuccess();
     testAddBookDuplicate();
-    testBorrowAvailableBook();
-    testBorrowUnavailableBook();
-    testReturnBook();
-    testReport();
+   
 
     std::cout << "\nALL TESTS PASSED \n";
     return 0;

@@ -25,12 +25,7 @@ public:
                  const std::string& title,
                  const std::string& author);
 
-    // Sprint 2
-    void borrowBook(const std::string& id);
-    void returnBook(const std::string& id);
-
-    // Sprint 3
-    std::string generateReport() const;
+   
 };
 
 #endif
