@@ -13,7 +13,22 @@ void Library::addBook(const std::string& id,
     books[id] = Book(id, title, author);
 }
 
+// Sprint 2: Borrow book
+void Library::borrowBook(const std::string& id) {
+    if (books.find(id) == books.end()) {
+        throw std::runtime_error("Book not found");
+    }
+    if (books[id].isBorrowed) {
+        throw std::runtime_error("Book already borrowed");
+    }
+    books[id].isBorrowed = true;
+}
 
-
-
+// Sprint 2: Return book
+void Library::returnBook(const std::string& id) {
+    if (books.find(id) == books.end()) {
+        throw std::runtime_error("Book not found");
+    }
+    books[id].isBorrowed = false;
+}
 

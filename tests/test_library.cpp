@@ -18,12 +18,42 @@ void testAddBookDuplicate() {
         std::cout << "✓ testAddBookDuplicate passed\n";
     }
 }
+void testBorrowAvailableBook() {
+    Library lib;
+    lib.addBook("B1", "C++", "Bjarne");
+    lib.borrowBook("B1");
+    std::cout << "✓ testBorrowAvailableBook passed\n";
+}
+
+void testBorrowUnavailableBook() {
+    Library lib;
+    lib.addBook("B1", "C++", "Bjarne");
+    lib.borrowBook("B1");
+    try {
+        lib.borrowBook("B1");
+        assert(false);
+    } catch (...) {
+        std::cout << "✓ testBorrowUnavailableBook passed\n";
+    }
+}
+
+void testReturnBook() {
+    Library lib;
+    lib.addBook("B1", "C++", "Bjarne");
+    lib.borrowBook("B1");
+    lib.returnBook("B1");
+    std::cout << "✓ testReturnBook passed\n";
+}
+
 
 
 int main() {
     testAddBookSuccess();
     testAddBookDuplicate();
-   
+   testBorrowAvailableBook();
+testBorrowUnavailableBook();
+testReturnBook();
+
 
     std::cout << "\nALL TESTS PASSED \n";
     return 0;
