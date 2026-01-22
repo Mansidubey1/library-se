@@ -45,6 +45,23 @@ void testReturnBook() {
     std::cout << "✓ testReturnBook passed\n";
 }
 
+void testReportContainsHeader() {
+    Library lib;
+    std::string report = lib.generateReport();
+
+    assert(report.find("ID | Title | Author | Status") != std::string::npos);
+    std::cout << "✓ testReportContainsHeader passed\n";
+}
+
+void testReportContainsBookEntry() {
+    Library lib;
+    lib.addBook("B1", "C++", "Bjarne");
+
+    std::string report = lib.generateReport();
+    assert(report.find("B1") != std::string::npos);
+
+    std::cout << "✓ testReportContainsBookEntry passed\n";
+}
 
 
 int main() {
@@ -53,6 +70,9 @@ int main() {
    testBorrowAvailableBook();
 testBorrowUnavailableBook();
 testReturnBook();
+
+testReportContainsHeader();
+testReportContainsBookEntry();
 
 
     std::cout << "\nALL TESTS PASSED \n";

@@ -29,7 +29,9 @@ public:
 void borrowBook(const std::string& id);
 void returnBook(const std::string& id);
 
-   
+   // Sprint 3
+std::string generateReport() const;
+
 };
 
 #endif

@@ -31,4 +31,21 @@ void Library::returnBook(const std::string& id) {
     }
     books[id].isBorrowed = false;
 }
+// Sprint 3: Generate report
+std::string Library::generateReport() const {
+    std::stringstream ss;
+    ss << "ID | Title | Author | Status\n";
+    ss << "-----------------------------\n";
+
+    for (const auto& pair : books) {
+        const Book& b = pair.second;
+        ss << b.id << " | "
+           << b.title << " | "
+           << b.author << " | "
+           << (b.isBorrowed ? "Borrowed" : "Available")
+           << "\n";
+    }
+    return ss.str();
+}
+
 
